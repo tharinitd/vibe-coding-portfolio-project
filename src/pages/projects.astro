@@ -1,0 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import NewsletterForm from "../components/NewsletterForm.astro";
+
+// PLACEHOLDER: Replace with real project data later
+const projects = [
+  {
+    title: "Project One",
+    description: "Short placeholder description for the first project. Replace with real title and summary.",
+    href: "#",
+  },
+  {
+    title: "Project Two",
+    description: "Short placeholder description for the second project. Replace with real title and summary.",
+    href: "#",
+  },
+  {
+    title: "Project Three",
+    description: "Short placeholder description for the third project. Replace with real title and summary.",
+    href: "#",
+  },
+];
+---
+<Layout
+  title="Projects — Tharini Dasanayaka"
+  description="Current and past projects by Tharini Dasanayaka."
+>
+  <div class="mx-auto max-w-[960px] px-6 py-16 sm:py-24">
+    <h1 class="text-4xl sm:text-5xl font-heading font-bold uppercase tracking-tight text-black">
+      Projects
+    </h1>
+    <p class="mt-4 text-lg text-black/80 max-w-xl">
+      <!-- PLACEHOLDER: Intro line for projects -->
+      A selection of current and past work. Replace with your own project intros.
+    </p>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      {projects.map((project) => (
+        <div role="listitem">
+          <ProjectCard
+            title={project.title}
+            description={project.description}
+            href={project.href}
+          />
+        </div>
+      ))}
+    </div>
+
+    <section class="mt-24 pt-16 border-t border-black/10">
+      <h2 class="font-heading text-xl font-bold uppercase text-black">
+        Get the weekly newsletter
+      </h2>
+      <p class="mt-3 text-black/70 max-w-xl">
+        New projects and updates delivered to your inbox.
+      </p>
+      <div class="mt-6">
+        <NewsletterForm />
+      </div>
+    </section>
+  </div>
+</Layout>

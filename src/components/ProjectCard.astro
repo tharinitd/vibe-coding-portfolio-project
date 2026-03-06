@@ -1,0 +1,22 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href?: string;
+}
+
+const { title, description, href = "#" } = Astro.props;
+---
+<article class="border border-black/10 p-6 hover:border-[#e10600]/30 transition-colors">
+  <a href={href} class="block group">
+    <h3 class="font-heading text-lg font-bold uppercase text-black group-hover:text-[#e10600] transition-colors">
+      {title}
+    </h3>
+    <p class="mt-2 text-black/80 text-sm leading-relaxed">
+      {description}
+    </p>
+    <span class="mt-3 inline-block text-sm font-medium text-[#e10600] group-hover:underline" aria-hidden="true">
+      View project →
+    </span>
+  </a>
+</article>
